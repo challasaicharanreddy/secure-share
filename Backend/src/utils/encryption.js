@@ -24,3 +24,30 @@ export const encryptFile = (inputPath, outputPath) => {
       output.on("error", reject);
     });
   };
+
+  export const decryptFile = (inputPath, outputPath) => {
+    return new Promise((resolve, reject) => {
+      const input = fs.createReadStream(inputPath);
+  
+      let iv;
+  
+      input.once("readable", () => {
+        iv = input.read(16);
+  
+        const decipher = crypto.createDecipheriv(
+          "aes-256-cbc",
+          Buffer.from(process.env.AES_SECRET),
+          iv
+        );
+  
+        const output = fs.createWriteStream(outputPath);
+  
+        input
+          .pipe(decipher)
+          .pipe(output);
+  
+        output.on("finish", resolve);
+        output.on("error", reject);
+      });
+    });
+  };
