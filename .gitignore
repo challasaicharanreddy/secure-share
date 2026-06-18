@@ -31,7 +31,7 @@ Thumbs.db
 # Uploaded Files
 backend/uploads/
 
-# Encrypted Files (later)
+# Encrypted Files 
 backend/encrypted/
 
 # Coverage
